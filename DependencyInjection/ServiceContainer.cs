@@ -64,15 +64,9 @@ public class ServiceContainer
         switch(descriptor.Lifetime)
         {
             case ServiceLifetime.Singleton:
-                if(descriptor.SingletonInstance == null)
-                {
-                    descriptor.SingletonInstance = CreateInstance(descriptor.ImplementationType);
-                }
                 return descriptor.SingletonInstance;
-
             case ServiceLifetime.Transient:
                 return CreateInstance(descriptor.ImplementationType);
-
             default: return null;
         }
     }

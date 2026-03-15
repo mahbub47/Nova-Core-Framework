@@ -11,7 +11,7 @@ namespace NovaCoreFramework.Controller
 {
     public abstract class ControllerBase
     {
-        public HTTPContext HttpContext { get; set; } = null;
+        public HTTPContext HttpContext { get; set; } = null!;
 
         public HTTPRequest Request => HttpContext.Request;
         public HTTPResponse Response => HttpContext.Response;

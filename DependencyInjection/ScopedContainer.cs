@@ -27,10 +27,6 @@ public class ScopedContainer
         switch(descriptor.Lifetime)
         {
             case ServiceLifetime.Singleton:
-                if (descriptor.SingletonInstance == null)
-                {
-                    descriptor.SingletonInstance = CreateInstance(descriptor.ImplementationType);
-                }
                 return descriptor.SingletonInstance;
             case ServiceLifetime.Scoped:
                 if (!_scopedInstances.ContainsKey(descriptor.ServiceType))
